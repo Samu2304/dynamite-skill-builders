@@ -1,3 +1,5 @@
+import logoImg from '../assets/Logo 4.jpeg';
+
 interface LogoProps {
   size?: 'small' | 'medium' | 'large';
   showText?: boolean;
@@ -15,7 +17,7 @@ function Logo({ size = 'medium', showText = true }: LogoProps) {
   return (
     <div className="flex items-center gap-3">
       <img
-        src="/src/assets/Logo 4.jpeg"
+        src={logoImg}
         alt="Dynamite Skill Builders Logo"
         width={img}
         height={img}
