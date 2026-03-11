@@ -1,10 +1,27 @@
 import { useState } from 'react';
-import { Smartphone, Globe, Code, Cpu, Terminal, Bot, Cog, FileText, Presentation, Briefcase, Palette, Image, User, Sparkles, ChevronRight } from 'lucide-react';
+import {
+  Smartphone,
+  Globe,
+  Code,
+  Cpu,
+  Terminal,
+  Bot,
+  Cog,
+  FileText,
+  Presentation,
+  Briefcase,
+  Palette,
+  Image,
+  User,
+  Sparkles,
+  ChevronRight,
+  LucideIcon
+} from 'lucide-react';
 
 interface Course {
   title: string;
   description: string;
-  icon: React.ComponentType<{ size?: number; className?: string }>;
+  icon: LucideIcon;
   tools: string[];
   outcome: string;
 }
@@ -157,6 +174,7 @@ function Courses() {
   return (
     <section id="courses" className="py-20 px-4 bg-gradient-to-br from-gray-50 to-white">
       <div className="max-w-7xl mx-auto">
+
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
             Courses & <span className="text-orange-600">Services</span>
@@ -190,19 +208,25 @@ function Courses() {
               className="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden group hover:-translate-y-2 border-2 border-transparent hover:border-orange-200"
             >
               <div className="bg-gradient-to-br from-orange-500 to-orange-600 p-6 relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-white opacity-10 rounded-full -mr-16 -mt-16"></div>
                 <course.icon className="text-white mb-4 relative z-10" size={40} />
-                <h3 className="text-xl font-bold text-white mb-2 relative z-10">{course.title}</h3>
+                <h3 className="text-xl font-bold text-white mb-2 relative z-10">
+                  {course.title}
+                </h3>
               </div>
 
               <div className="p-6">
                 <p className="text-gray-600 mb-4">{course.description}</p>
 
                 <div className="mb-4">
-                  <h4 className="font-semibold text-gray-900 mb-2 text-sm">Tools & Technologies:</h4>
+                  <h4 className="font-semibold text-gray-900 mb-2 text-sm">
+                    Tools & Technologies:
+                  </h4>
                   <div className="flex flex-wrap gap-2">
                     {course.tools.map((tool, i) => (
-                      <span key={i} className="bg-orange-50 text-orange-700 px-3 py-1 rounded-full text-xs font-medium">
+                      <span
+                        key={i}
+                        className="bg-orange-50 text-orange-700 px-3 py-1 rounded-full text-xs font-medium"
+                      >
                         {tool}
                       </span>
                     ))}
@@ -225,6 +249,7 @@ function Courses() {
             </div>
           ))}
         </div>
+
       </div>
     </section>
   );
